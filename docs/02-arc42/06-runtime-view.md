@@ -1,8 +1,10 @@
-# 6. Runtime View
+# 6. Runtime view
 
-Four scenarios cover the important runtime paths. All of them run in the browser.
+This section shows the four runtime paths that matter most. All of them run in the browser.
 
 ## Scenario 1: Page load
+
+The browser loads the page, then the scripts in order. `app.js` reads the saved state and renders everything.
 
 ```mermaid
 sequenceDiagram
@@ -23,6 +25,8 @@ sequenceDiagram
   A->>B: start scroll-spy observer
 ```
 
+Notable points: the scripts are classic script tags, so the page needs no server. The state load is inside `try`/`catch`, so blocked storage leaves the page usable.
+
 ## Scenario 2: Tick "I can answer this" and see progress update
 
 ```mermaid
@@ -36,6 +40,8 @@ sequenceDiagram
   A->>A: mark the card as known
   A->>A: recount checked items and redraw progress
 ```
+
+Notable points: each change saves the whole state object, and the progress is recounted from the full list of ids.
 
 ## Scenario 3: Search
 
@@ -52,6 +58,8 @@ sequenceDiagram
   end
   A->>U: show "No sections match your search" if nothing matched
 ```
+
+Notable points: the search runs on text that was built once at start-up (`sec._hay`). It matches the section title, the blocks and the Q&A text. Code is searched as plain text.
 
 ## Scenario 4: Copy a code sample
 
@@ -71,6 +79,8 @@ sequenceDiagram
   A->>U: button label changes to "Copied!" for about 1.4 seconds
 ```
 
-Scenario 1 has no network calls. Scenarios 2 to 4 use only local storage or the clipboard.
+Scenario 1 makes no network call. Scenarios 2 to 4 use only local storage or the clipboard.
 
-Related: [§5 building blocks](05-building-block-view.md).
+Related: [§5 building blocks](05-building-block-view.md), [C4 Level 3](../03-c4-model/03-component.md).
+
+**Evidence:** `assets/js/app.js`, `index.html`, `assets/js/data.js`, `assets/js/highlight.js`
